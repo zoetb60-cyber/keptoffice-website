@@ -64,7 +64,20 @@
           </div>
           <div class="hero__art hero__art--wide">
             <div class="hero__blob"></div>
-            <div class="hero__arch"><img src="../shared/img/hero-board-2.webp" alt="A woman at her desk looking at the Kept Office board: Website Design, Social Media Management, Executive Support and the Shop"></div>
+            <div class="hero__tilt">
+              <div class="hero__arch">
+                <div class="hero__stage">
+                  <img class="hero__photo" src="../shared/img/hero-board-3.webp" width="1536" height="1024" fetchpriority="high" alt="A woman at her desk looking at the Kept Office planning board: Website Design, Social Media Management, Executive Support and the Shop">
+                  <span class="hero__light" aria-hidden="true"></span>
+                  <nav class="hero__spots" aria-label="Services on the Kept Office board">
+                    <a class="spot" href="#websites" data-tab-link="websites" style="--x:59.4%;--y:14.4%;--w:9.8%;--h:17.2%"><span class="spot__label">Website Design <i aria-hidden="true">→</i></span></a>
+                    <a class="spot" href="#social" data-tab-link="social" style="--x:69.6%;--y:13.6%;--w:9.7%;--h:18%"><span class="spot__label">Social Media Management <i aria-hidden="true">→</i></span></a>
+                    <a class="spot" href="#executive" data-tab-link="executive" style="--x:79.8%;--y:12.9%;--w:9.1%;--h:18.6%"><span class="spot__label">Executive Support <i aria-hidden="true">→</i></span></a>
+                    <a class="spot spot--below" href="#shop" data-tab-link="shop" style="--x:55.4%;--y:33.5%;--w:9.7%;--h:18%"><span class="spot__label">Shop <i aria-hidden="true">→</i></span></a>
+                  </nav>
+                </div>
+              </div>
+            </div>
             <div class="float float--a" aria-hidden="true"><span class="float__dot"></span><div><b>Inbox cleared</b><small>142 → 0 this morning</small></div></div>
             <div class="float float--b" aria-hidden="true"><div><small>This week</small><b>Board pack ready</b></div><span class="float__tick">✓</span></div>
             <div class="float float--c" aria-hidden="true"><b>16</b><small>posts scheduled</small></div>
@@ -318,5 +331,6 @@
   <script src="../shared/content.js"></script>
   <script src="../shared/mockups.js"></script>
   <script src="../shared/app.js"></script>
+  <script src="interactions.js"></script>
 </body>
 </html>
