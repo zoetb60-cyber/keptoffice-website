@@ -151,10 +151,11 @@ p { margin: 0 0 1em; }
 .item { padding: 20px 0; border-top: 1px solid rgba(29, 26, 22, .12); }
 .item__top { display: flex; align-items: baseline; gap: 14px; }
 .item__top h3 { font-size: 1.45rem; margin: 0; }
-.item__top::after { content: ""; flex: 1; order: 1; border-bottom: 1px dotted rgba(29, 26, 22, .3); transform: translateY(-5px); }
+/* no prices shown on this sample menu */
 .item__price { order: 2; font-family: var(--serif); font-size: 1.25rem; white-space: nowrap; color: var(--emerald); }
 .item p { margin: 4px 0 0; color: var(--muted); font-size: .95rem; }
-.item ul { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: .9rem; }
+.item ul { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 10px; font-size: .9rem; }
+.item ul li + li::before { content: "·"; margin-right: 10px; color: var(--brass); }
 .item ul b { font-weight: 500; color: var(--emerald); margin-left: 6px; }
 .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
 .tags span { font-size: .66rem; letter-spacing: .14em; text-transform: uppercase; padding: 3px 9px; border: 1px solid rgba(31, 74, 60, .35); color: var(--emerald); }
