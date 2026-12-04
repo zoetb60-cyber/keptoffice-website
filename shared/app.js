@@ -120,10 +120,12 @@
     },
     samples(el) {
       el.innerHTML = K.samples.map((s, i) => {
-        const tag = s.url ? "a" : "div";
-        const attrs = s.url ? `href="${s.url}" target="_blank" rel="noopener"` : `aria-disabled="true"`;
+        const tag = s.url || s.preview ? "a" : "div";
+        const attrs = s.url ? `href="${s.url}" target="_blank" rel="noopener"`
+          : s.preview ? `href="#preview-${s.preview}" data-site-preview="${s.preview}" aria-haspopup="dialog"` : `aria-disabled="true"`;
+        const cta = s.url ? "View the live sample ↗" : s.preview ? "Preview the website →" : "Coming soon";
         return `
-        <${tag} class="sample${s.url ? "" : " sample--soon"}" ${attrs} data-reveal style="--d:${i * 90}ms">
+        <${tag} class="sample${s.url || s.preview ? "" : " sample--soon"}${s.preview ? " sample--preview" : ""}" ${attrs} data-reveal style="--d:${i * 90}ms">
           <div class="browser">
             <div class="browser__bar"><i></i><i></i><i></i><span class="browser__url">${esc(s.domain)}</span></div>
             <div class="browser__view">
@@ -137,7 +139,7 @@
           <div class="sample__meta">
             <h3>${esc(s.name)}</h3>
             <p>${esc(s.type)} · sample site for a fictional business</p>
-            <span class="sample__cta">${s.url ? "View the live sample ↗" : "Coming soon"}</span>
+            <span class="sample__cta">${cta}</span>
           </div>
         </${tag}>`;
       }).join("");
@@ -284,11 +286,63 @@
     document.body.classList.add("modal-open");
   };
   const closeModal = () => { if (modal.close) modal.close(); else modal.removeAttribute("open"); };
-  modal.addEventListener("close", () => document.body.classList.remove("modal-open"));
+  modal.addEventListener("close", () => { document.body.classList.remove("modal-open"); modal.classList.remove("modal--site"); });
   $(".modal__close", modal).addEventListener("click", closeModal);
   modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
 
+  /* Short scrollable preview of a sample website (fictional business) */
+  const sitePreviews = {
+    lumiere: () => `
+      <div class="sitepv" aria-label="Preview of the Lumière Beauty sample website">
+        <div class="browser sitepv__frame">
+          <div class="browser__bar"><i></i><i></i><i></i><span class="browser__url">lumierebeauty.co.za</span></div>
+          <div class="sitepv__scroll" tabindex="0">
+            <header class="lb-hero">
+              <img src="${K.img.salon}" alt="The Lumière Beauty reception with its glowing gold sign">
+              <nav class="lb-nav"><b>Lumière</b><span>Hair · Spa · Laser · Book</span></nav>
+            </header>
+            <section class="lb-intro">
+              <p class="lb-eyebrow">Lumière Beauty</p>
+              <h2>Hair, skin &amp; brows</h2>
+              <p>A calm, light-filled space for the treatments that make you feel like yourself again.</p>
+              <span class="lb-btn">Book an appointment</span>
+            </section>
+            <section class="lb-row">
+              <img src="${K.img.salonSpa}" alt="Two massage beds in the softly lit spa room" loading="lazy">
+              <div class="lb-copy">
+                <p class="lb-eyebrow">Massage &amp; spa</p>
+                <h3>Slow down for an hour</h3>
+                <p>Warm towels, quiet music and skilled hands. Come alone or book side by side with a friend.</p>
+                <ul><li>Signature full-body massage <small>60 min</small></li><li>Hot stone ritual <small>75 min</small></li><li>Couples massage <small>60 min</small></li><li>Back, neck &amp; shoulders <small>30 min</small></li></ul>
+              </div>
+            </section>
+            <section class="lb-row lb-row--flip">
+              <img src="${K.img.salonLaser}" alt="The laser hair removal room with treatment chair and laser machine" loading="lazy">
+              <div class="lb-copy">
+                <p class="lb-eyebrow">Laser hair removal</p>
+                <h3>Smooth skin, fewer appointments</h3>
+                <p>Gentle, modern laser treatments in a private room, with a consultation before your first session.</p>
+                <ul><li>Underarms</li><li>Bikini line</li><li>Full legs</li><li>Face &amp; lip</li></ul>
+              </div>
+            </section>
+            <section class="lb-book">
+              <h3>Your glow, by appointment</h3>
+              <span class="lb-btn">Book an appointment</span>
+            </section>
+          </div>
+        </div>
+        <p class="sitepv__note">Preview of a sample website for a fictional business. Scroll inside the frame to see more.</p>
+      </div>`
+  };
+
   document.addEventListener("click", (e) => {
+    const sp = e.target.closest("[data-site-preview]");
+    if (sp && sitePreviews[sp.dataset.sitePreview]) {
+      e.preventDefault();
+      openModal(sitePreviews[sp.dataset.sitePreview]());
+      modal.classList.add("modal--site");
+      return;
+    }
     const b = e.target.closest("[data-open-product]");
     if (b) {
       const p = K.products[b.dataset.openProduct.split(":")[1]];
