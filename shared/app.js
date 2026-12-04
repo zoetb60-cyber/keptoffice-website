@@ -351,7 +351,7 @@
       const subject = form.dataset.form === "lead" ? "Free content calendar" : (data.get("topic") || "Enquiry");
       const body = form.dataset.form === "lead"
         ? "Please send me the free content calendar.\n\nEmail: " + data.get("email")
-        : `Hi Zoe,\n\n${data.get("message") || ""}\n\n— ${data.get("name") || ""}\n${data.get("email") || ""}${data.get("company") ? "\n" + data.get("company") : ""}`;
+        : `Hello,\n\n${data.get("message") || ""}\n\n— ${data.get("name") || ""}\n${data.get("email") || ""}${data.get("company") ? "\n" + data.get("company") : ""}`;
       window.location.href = `mailto:${K.brand.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
       say("Opening your email app… If nothing happens, email " + K.brand.email + ".", true);
     });

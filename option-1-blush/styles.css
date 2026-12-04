@@ -275,3 +275,7 @@ html:not(.has-fine-pointer) .spot::after {
   .btn--primary::after, .svc::after { display: none; }
   .hero__tilt, .hero__photo, .hero__spots, .hero__art--wide .float, .hero__art--wide .hero__blob { transform: none; translate: none; }
 }
+
+/* About section without a photo: one centred column */
+.about--solo { grid-template-columns: 1fr; max-width: 760px; margin-inline: auto; text-align: center; }
+.about--solo .lede { margin-inline: auto; }
