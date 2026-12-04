@@ -144,4 +144,15 @@ h1 em, h2 em { font-style: italic; color: var(--accent); }
 .hero__art--wide { padding-bottom: 72px; }
 .marquee span { font-size: 1.15rem; }
 .marquee__track { animation-duration: 70s; }
-.hero__grid--wide { align-items: end; }
+@media (min-width: 901px) { .hero__grid--wide { align-items: end; } }
+/* No reserved space under the picture: both floating cards sit above it */
+.hero__art--wide { padding-bottom: 0; }
+.hero__art--wide .hero__blob { inset: 6% -7% -6% 14%; }
+.hero__art--wide .float--a { top: 4px; bottom: auto; left: -34px; }
+.hero__art--wide .float--b { right: -18px; }
+@media (max-width: 900px) {
+  .hero__art--wide { padding-bottom: 0; }
+  .hero__art--wide .float--a { left: 0; }
+  .hero__art--wide .float--b { right: 0; }
+}
+@media (max-width: 560px) { .hero__art--wide .float--a { display: none; } }
