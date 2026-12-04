@@ -130,7 +130,7 @@
               <img src="${K.img[s.img]}" alt="Screenshot of the ${esc(s.name)} sample website" loading="lazy">
               <div class="browser__mock">
                 <div class="browser__nav"><b>${esc(s.name)}</b><span>Menu · About · Book</span></div>
-                <p class="browser__head">${esc(s.type === "Restaurant" ? "Seasonal plates, Cape Town" : s.type === "Beauty salon" ? "Skin, brows & calm" : "Homes on the Atlantic seaboard")}</p>
+                <p class="browser__head">${esc(s.type === "Restaurant" ? "Seasonal plates, Cape Town" : s.type === "Beauty salon" ? "Hair, skin & brows" : "Homes on the Atlantic seaboard")}</p>
               </div>
             </div>
           </div>
