@@ -105,3 +105,21 @@ h1 em, h2 em { font-style: italic; color: var(--accent); }
 .footer__tag { max-width: 30ch; margin-top: 14px; }
 .footer__ig { display: inline-block; margin-top: 8px; color: var(--muted); font-size: .92rem; text-decoration: none; }
 .contact__email { color: var(--accent); }
+
+/* ---------- Champagne gold details (used sparingly) ---------- */
+:root { --gold: #c8a96a; --gold-soft: #e9dcc0; }
+.hero__arch img { object-position: 62% 50%; }              /* keep the laptop screen in view */
+.hero__arch { outline: 1px solid var(--gold-soft); outline-offset: 6px; }
+.marquee { border-block-color: var(--gold-soft); }
+.marquee span::after { color: var(--gold); }
+.pkg--featured { border-color: var(--gold-soft); }
+.pkg__badge { box-shadow: inset 0 0 0 1px var(--gold-soft); }
+.step__n { box-shadow: 0 0 0 3px #fff, 0 0 0 4px var(--gold-soft); }
+.signature { border-bottom: 1px solid var(--gold-soft); display: inline-block; padding-bottom: 4px; }
+.cta-band { border-color: var(--gold-soft); }
+.card hr { border-color: var(--gold-soft); }
+.prod { border-color: var(--line); }
+.prod__thumb { border-bottom: 1px solid var(--gold-soft); }
+.prod__cat { color: #8a6d3b; }                       /* darker gold so small text stays readable */
+.footer { border-top: 1px solid var(--gold-soft); }
+.logo__mark circle { stroke: var(--gold); }

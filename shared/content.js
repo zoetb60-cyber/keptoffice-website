@@ -17,31 +17,32 @@ window.KEPT = {
   },
 
   img: {
-    heroDesk:   "https://images.unsplash.com/photo-1497215728101-856f4ea42174?auto=format&fit=crop&w=1400&q=80",
+    heroDesk:   "../shared/img/hero-desk.jpg",
     office:     "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1400&q=80",
     laptop:     "https://images.unsplash.com/photo-1499951360447-b19be8fe80f5?auto=format&fit=crop&w=1200&q=80",
     typing:     "https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?auto=format&fit=crop&w=1200&q=80",
     planner:    "https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?auto=format&fit=crop&w=1200&q=80",
     notebook:   "https://images.unsplash.com/photo-1488190211105-8b0e65b80b4e?auto=format&fit=crop&w=1200&q=80",
-    social:     "https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?auto=format&fit=crop&w=1200&q=80",
+    social:     "../shared/img/social-media.jpg",
     analytics:  "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80",
-    webdesign:  "https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?auto=format&fit=crop&w=1200&q=80",
+    webdesign:  "../shared/img/website-design.jpg",
     meeting:    "https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=1200&q=80",
     restaurant: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=80",
     salon:      "https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1200&q=80",
     estate:     "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1200&q=80",
-    capetown:   "https://images.unsplash.com/photo-1580060839134-75a5edca2e99?auto=format&fit=crop&w=1400&q=80"
+    capetown:   "https://images.unsplash.com/photo-1580060839134-75a5edca2e99?auto=format&fit=crop&w=1400&q=80",
+    executive:  "../shared/img/executive-support.jpg"
   },
 
   services: [
-    { tab: "executive", title: "Executive Support", img: "planner",
+    { tab: "executive", title: "Executive Support", img: "executive",
       text: "Inbox, calendar, travel, documents and trackers — handled quietly and to a high standard.", from: 450, unit: "/mo" },
     { tab: "social", title: "Social Media", img: "social",
       text: "Designed posts, Reels and a content calendar you approve, scheduled ahead every month.", from: 300, unit: "/mo" },
     { tab: "websites", title: "Websites", img: "webdesign",
       text: "A polished, mobile-friendly business website with booking and enquiry forms. Live in 14 days.", from: 500, unit: " once-off" },
-    { tab: "shop", title: "Template Shop", img: "notebook",
-      text: "Instant-download planners, email systems and social templates — the tools I use every day.", from: 6, unit: "" }
+    { tab: "shop", title: "Shop", img: "notebook",
+      text: "Toolkits, templates and mini-courses for assistants, social media managers and website builders.", from: 17, unit: "" }
   ],
 
   steps: [
@@ -102,117 +103,81 @@ window.KEPT = {
       ["Is there a contract?", "Packages run month to month, paid upfront. No long lock-ins."]
     ],
     websites: [
-      ["What platform do you build on?", "Wix — so you can update text and photos yourself. You also get a training video."],
       ["What do you need from me?", "Your logo (or I can design one), photos and a short questionnaire. I write the copy with you."],
       ["Is the domain included?", "Domains and Wix plans are paid by you so they stay in your name. I'll set everything up."],
       ["What does the care plan cover?", "Monthly updates, small text and photo changes, backups and a quick health check for $40/mo."]
     ]
   },
 
-  /* Each product has a `demo` — the sample content shown in its realistic
-     shop mock-up (rendered by shared/mockups.js). `fmt` = file formats. */
-  bundles: [
-    { name: "Social Media Starter Kit", price: 35, was: 52, kind: "post", fmt: "Canva · PDF",
-      items: ["30-day content calendar", "60 caption templates", "20 Instagram post templates", "50 Reels hooks"],
-      demo: { slides: [
-        { photo: "heroDesk", text: "5 ways to win back your Monday", small: "Swipe →" },
-        { tone: "soft", quote: "“Done is better than perfect.”", small: "@yourbusiness" },
-        { photo: "notebook", text: "Now booking for April", small: "Link in bio" } ] } },
-    { name: "The EA Toolkit", price: 69, was: 104, kind: "doc", fmt: "Word · Google Docs · PDF",
-      items: ["Inbox Zero system", "100 email templates", "EA SOP library", "Travel planning kit", "Weekly planner"],
-      demo: { title: "The EA Toolkit", sub: "Systems, SOPs and templates for calm admin",
-        list: ["Inbox Zero system", "100 email templates", "15 step-by-step SOPs", "Travel planning kit", "Weekly planner"], check: true } },
-    { name: "The Complete Kept Office Library", price: 119, was: 246, kind: "dashboard", featured: true, fmt: "Notion · Canva · Excel · PDF",
-      items: ["Every template in the shop", "Future templates free", "Notion dashboard", "Planners, trackers and calculators"],
-      demo: { file: "Kept Office Library", title: "Template Library",
-        cols: [["Social", ["Content calendar", "60 captions", "Story templates"]], ["Admin", ["Inbox Zero", "100 emails", "SOP library"]], ["Finance", ["Invoice + quote", "Income tracker", "Pricing calculator"]]] } }
-  ],
-
-  // Prices per product are placeholders inside the $6–$20 range from the brief.
+  /* ---------- Shop: exactly eight products ----------
+     img     = product thumbnail (shared/img). If empty, a built-in preview is drawn.
+     buyUrl  = the checkout link for this product (e.g. its Payhip product page).
+               Leave "" until checkout is set up — the button then explains how to order.
+     demo    = sample content for the "Look inside" preview (shared/mockups.js). */
   products: [
-    { name: "Monthly Content Calendar", cat: "Social Media", price: 12, kind: "calendar", fmt: "Canva · PDF",
-      items: ["12 monthly calendar pages", "Content pillar planner", "Canva + PDF versions"],
-      demo: { month: "April", start: 2, tags: { 1: "Reel", 3: "Tip", 6: "Promo", 8: "Quote", 10: "Reel", 13: "Story", 15: "Tip", 17: "Launch", 20: "Reel", 22: "FAQ", 24: "Promo", 27: "Recap", 29: "Reel" } } },
-    { name: "Caption Templates (60)", cat: "Social Media", price: 9, kind: "doc", fmt: "PDF · Google Docs",
-      items: ["60 fill-in-the-blank captions", "Hashtag bank", "Call-to-action list"],
-      demo: { title: "60 Caption Templates", sub: "Fill in the blanks · copy · post", blocks: [
-        ["#07 · Behind the scenes", "Ever wondered what goes into [your service]? Here's a peek at what happens before [result]…"],
-        ["#08 · Client win", "This is what [client] said after [result]: “[quote]”. Want the same? Link in bio."],
-        ["#09 · Myth buster", "You don't need [common belief] to [goal]. Here's what actually works:"] ] } },
-    { name: "Instagram Post Templates", cat: "Social Media", price: 15, kind: "post", fmt: "Canva",
-      items: ["20 editable Canva posts", "Quote, tip and promo layouts", "Brand colour guide"],
-      demo: { slides: [
-        { photo: "laptop", text: "3 tools that run my week", small: "Save for later" },
-        { tone: "accent", quote: "Small steps, every single day.", small: "@yourbusiness" },
-        { photo: "planner", text: "New: free planning call", small: "Book now" } ] } },
-    { name: "Instagram Story Templates", cat: "Social Media", price: 12, kind: "story", fmt: "Canva",
-      items: ["25 Story templates", "Poll and Q&A frames", "Highlight covers"],
-      demo: { screens: [
-        { photo: "typing", poll: ["Do you batch your content?", "Yes!", "Not yet"] },
-        { tone: "accent", ask: "Ask me anything about running a small business" },
-        { photo: "notebook", text: "New post", small: "Tap to read ↗" } ] } },
-    { name: "Reels Hooks (50)", cat: "Social Media", price: 6, kind: "doc", fmt: "PDF",
-      items: ["50 proven opening lines", "Grouped by goal", "Printable PDF"],
-      demo: { title: "50 Reels Hooks", sub: "Grouped by goal · Grow · Sell · Teach", list: [
-        "Stop scrolling if you run a small business.", "3 apps I can't run my week without", "What I wish I knew before hiring help",
-        "The 15-minute habit that saved my inbox", "POV: it's Monday and your admin is done", "Here's what nobody tells you about [topic]"] } },
-    { name: "LinkedIn Post Templates", cat: "Social Media", price: 9, kind: "post", fmt: "Canva · PDF",
-      items: ["30 post structures", "Carousel layouts", "Profile checklist"],
-      demo: { slides: [
-        { tone: "accent", text: "How I cut my admin time in half", small: "Swipe →" },
-        { tone: "paper", text: "1. Batch your inbox twice a day", small: "02 / 06" },
-        { photo: "meeting", text: "What's your best time-saver?", small: "Comment below" } ] } },
-    { name: "Inbox Zero System", cat: "Admin & Email", price: 14, kind: "inbox", fmt: "PDF · Gmail · Outlook",
-      items: ["Folder and label setup", "Daily 15-minute routine", "Gmail + Outlook guides"],
-      demo: { folders: [["Inbox", "0"], ["1 · Action", "3"], ["2 · Waiting on", "5"], ["3 · Read later", "12"], ["Receipts", ""], ["Archive", ""]],
-        msgs: [["Accounts", "Invoice #0042 — paid", "Done"], ["Sarah M.", "Re: Thursday's agenda", "Action"], ["Travel desk", "Your flight to JNB is confirmed", "Waiting"], ["Supplier", "Quote for April stock", "Action"], ["Newsletter", "5 ideas for Q2", "Later"]] } },
-    { name: "100 Email Templates", cat: "Admin & Email", price: 18, kind: "doc", fmt: "Word · Google Docs",
-      items: ["Client, supplier and follow-up emails", "Polite chasers", "Copy-and-paste ready"],
-      demo: { title: "100 Email Templates", sub: "Clients · Suppliers · Follow-ups", blocks: [
-        ["Subject: Quick follow-up on our proposal", "Hi [Name], I hope your week is going well. I wanted to check whether you had any questions about the proposal I sent on [date]."],
-        ["Subject: Friendly payment reminder", "Hi [Name], just a gentle reminder that invoice [#] for [amount] is due on [date]. You can pay here: [link]."] ] } },
-    { name: "EA SOP Library", cat: "Admin & Email", price: 20, kind: "doc", fmt: "Word · Google Docs",
-      items: ["15 step-by-step SOPs", "Editable Word + Google Docs", "Handover checklist"],
-      demo: { title: "SOP 04 · Booking business travel", sub: "Owner: EA · Time: 30 min · Reviewed monthly", list: [
-        "Confirm dates, budget and preferences", "Compare 3 flight options and hold the best", "Book a hotel within 2 km of the meeting",
-        "Add bookings and references to the calendar", "Send the itinerary 48 hours before travel"] } },
-    { name: "Travel Planning Kit", cat: "Admin & Email", price: 12, kind: "sheet", fmt: "Excel · Google Sheets · PDF",
-      items: ["Itinerary template", "Packing and booking checklist", "Expense log"],
-      demo: { file: "Travel Planning Kit.xlsx", cols: ["Day", "Time", "Plan", "Ref"], rows: [
-        ["Mon 14", "07:10", "Flight CPT → JNB", "SA312"], ["Mon 14", "10:00", "Client meeting, Sandton", "—"], ["Mon 14", "15:30", "Hotel check-in", "HX92K"],
-        ["Tue 15", "08:30", "Breakfast with the board", "—"], ["Tue 15", "13:00", "Site visit", "—"], ["Tue 15", "17:45", "Flight JNB → CPT", "SA349"]] } },
-    { name: "Notion Business Dashboard", cat: "Business & Finance", price: 19, kind: "dashboard", fmt: "Notion",
-      items: ["Tasks, clients and content in one place", "Duplicate in one click", "Video walkthrough"],
-      demo: { file: "Business HQ", title: "Business HQ",
-        cols: [["To do", ["Draft April newsletter", "Order business cards"]], ["Doing", ["Client onboarding", "Q2 content plan"]], ["Done", ["Invoice #0042 sent", "Website launched"]]] } },
-    { name: "Client Onboarding Pack", cat: "Business & Finance", price: 16, kind: "doc", fmt: "Canva · PDF · Google Forms",
-      items: ["Welcome guide", "Questionnaire", "Onboarding checklist"],
-      demo: { title: "Welcome — let's get started!", sub: "Client onboarding guide", check: true, done: 3, list: [
-        "Agreement signed", "Questionnaire complete", "Inbox and calendar access shared", "Kick-off call booked", "First invoice paid"] } },
-    { name: "Invoice & Quote Templates", cat: "Business & Finance", price: 9, kind: "invoice", fmt: "Excel · Word",
-      items: ["Invoice and quote in Excel + Word", "Auto totals and VAT", "Payment terms wording"],
-      demo: { no: "0042", to: "Atlantic Keys (Pty) Ltd", lines: [["Executive Support — Professional", "$800.00"], ["Travel research", "$120.00"], ["Monthly report", "$80.00"]],
-        sub: "$1,000.00", vat: "$150.00", total: "$1,150.00" } },
-    { name: "Income & Expense Tracker", cat: "Business & Finance", price: 12, kind: "sheet", fmt: "Excel · Google Sheets",
-      items: ["Monthly and yearly view", "Auto charts", "Tax set-aside calculator"],
-      demo: { file: "Income & Expense Tracker.xlsx", cols: ["Month", "Income", "Expenses", "Profit"], rows: [
-        ["Jan", "4,200", "1,850", "2,350"], ["Feb", "4,650", "1,920", "2,730"], ["Mar", "5,100", "2,010", "3,090"], ["Apr", "5,480", "2,100", "3,380"]],
-        total: ["Total", "19,430", "7,880", "11,550"], chart: [2350, 2730, 3090, 3380] } },
-    { name: "Pricing Calculator", cat: "Business & Finance", price: 10, kind: "sheet", fmt: "Excel · Google Sheets",
-      items: ["Work out package prices", "USD and ZAR", "Profit per client"],
-      demo: { file: "Pricing Calculator.xlsx", cols: ["Input", "Value"], rows: [
-        ["Hours per month", "20"], ["Hourly value", "$35"], ["Software & costs", "$60"], ["Profit margin", "20%"], ["Exchange rate", "R16.80"]],
-        total: ["Package price", "$912 · R15,322"] } },
-    { name: "Weekly Planner", cat: "Planners", price: 6, kind: "planner", fmt: "Printable + fillable PDF",
-      items: ["Printable + fillable PDF", "Priorities and habits", "Undated"],
-      demo: { week: "14 – 20 April", days: [["Monday", ["Team check-in 9:00", "Send April invoices"]], ["Tuesday", ["Draft newsletter", "Gym 17:30"]], ["Wednesday", ["Client call — Lumière"]]],
-        top: ["Launch the shop", "Plan Q2 content", "Book dentist"] } },
-    { name: "90-Day Planner", cat: "Planners", price: 12, kind: "goals", fmt: "Printable + fillable PDF",
-      items: ["Quarterly goals", "Weekly check-ins", "Review pages"],
-      demo: { goals: [["Launch the template shop", 70], ["Sign 5 new clients", 40], ["Post 3× a week", 85]], weeks: 5 } },
-    { name: "Digital Daily Planner", cat: "Planners", price: 15, kind: "tablet", fmt: "GoodNotes · Notability",
-      items: ["Hyperlinked tabs", "GoodNotes + Notability", "Undated, reusable"],
-      demo: { day: "Tuesday", date: "14", plan: [["08:00", "Inbox + priorities"], ["09:30", "Client call"], ["11:00", "Content batch"], ["14:00", "Invoices"], ["16:00", "Plan tomorrow"]],
-        todo: ["Reply to Sarah", "Book flights", "Post Reel", "Order stock"], done: 2 } }
+    { id: "ea-toolkit", name: "The Executive Assistant Toolkit", cat: "Executive Assistant", type: "Toolkit", price: 29,
+      img: "../shared/img/shop-ea-toolkit.jpg", buyUrl: "",
+      fmt: "Word · Excel · PDF",
+      desc: "Everything an executive or virtual assistant needs to run a calm, organised desk: polished email templates, meeting paperwork, briefings, trackers and planners, ready to edit and use from day one.",
+      who: "Executive assistants, virtual assistants and office managers who want professional systems without building them from scratch.",
+      items: ["60 professional email templates for scheduling, travel, follow-ups and difficult conversations", "Meeting agenda templates: board, team, client and one-to-one", "Meeting minutes templates with action-item tables", "Executive briefing templates: daily brief, meeting brief and travel brief", "Calendar management planner (Excel) with scheduling rules", "Travel planner and itinerary templates (Excel + Word)", "Task and priority tracker (Excel) with automatic overdue flags", "Daily and weekly planning sheets", "Executive communication guidelines", "Administrative organisation checklists", "Start Here guide explaining how to use every file"],
+      kind: "doc", demo: { title: "Executive Briefing", sub: "Thursday 14 March · prepared by your EA", list: ["08:30 Leadership stand-up — agenda attached", "10:00 Call with Atlantic Keys — notes on p.2", "13:00 Lunch with the CFO — booked, The Pot Luck Club", "Decision needed: approve Q2 travel budget", "Reply needed: Sarah's board-pack question"], check: true } },
+
+    { id: "ea-course", name: "The Modern Executive Assistant – Mini Course", cat: "Executive Assistant", type: "Mini course", price: 59,
+      img: "../shared/img/shop-ea-course.jpg", buyUrl: "",
+      fmt: "PDF · Word · Excel",
+      desc: "A complete beginner-friendly course that teaches you how to do the work of a professional executive assistant: emails, calendars, meetings, travel, task systems, remote work and finding your first clients.",
+      who: "Beginners and career-changers who want to become an executive or virtual assistant, and new assistants who want to work to a senior standard.",
+      items: ["10 full modules with step-by-step lessons", "Realistic workplace scenarios and worked examples", "Professional email examples for real situations", "Practical exercises in every module", "Course workbook with space for every exercise", "Downloadable worksheets, templates and checklists", "CV, cover letter and proposal templates for EA roles", "Final practical assignment with a self-assessment checklist", "Start Here guide with a suggested 4-week study plan"],
+      kind: "doc", demo: { title: "Module 4 · Calendar and time management", sub: "Lesson 4.2 · Scheduling a meeting across time zones", list: ["Collect: who, why, how long, by when", "Check: priorities, buffers and travel time", "Offer: 2–3 options in the attendee's time zone", "Confirm: invite with agenda, link and dial-in", "Protect: add prep time before and notes time after"] } },
+
+    { id: "smm-toolkit", name: "The Social Media Management Toolkit", cat: "Social Media", type: "Toolkit", price: 19,
+      img: "../shared/img/shop-smm-toolkit.jpg", buyUrl: "",
+      fmt: "Excel · Word · PDF",
+      desc: "The planning, approval and reporting templates a freelance social media manager uses every month, all in one place and easy to edit for each client.",
+      who: "Freelance and new social media managers, and small business owners who manage their own accounts.",
+      items: ["Monthly content calendar (Excel)", "Weekly content planner (Excel)", "Social media strategy template", "Client onboarding questionnaire", "Content approval form", "Social media audit template", "Caption planning worksheet", "Hashtag research tracker (Excel)", "Monthly performance report with automatic calculations (Excel)", "Client management tracker (Excel)", "Content creation checklist", "Start Here guide explaining how to use every file"],
+      kind: "calendar", demo: { month: "April", start: 2, tags: { 1: "Reel", 3: "Tip", 6: "Promo", 8: "Quote", 10: "Reel", 13: "Story", 15: "Tip", 17: "Launch", 20: "Reel", 22: "FAQ", 24: "Promo", 27: "Recap", 29: "Reel" } } },
+
+    { id: "smm-course", name: "Social Media Manager – Mini Course", cat: "Social Media", type: "Mini course", price: 59,
+      img: "../shared/img/shop-smm-course.jpg", buyUrl: "",
+      fmt: "PDF · Word · Excel",
+      desc: "Learn how to start and run a social media management business: strategy, content planning, platforms, scheduling, analytics, pricing, finding clients and keeping them happy.",
+      who: "Beginners who want to offer social media management as a service, and freelancers who want a clearer, more professional process.",
+      items: ["12 full modules with step-by-step lessons", "Sample social media strategy for a real-style business", "Content planning exercises and worked examples", "Client scenarios with suggested responses", "Sample monthly report and how to read the numbers", "Course workbook with space for every exercise", "Client management templates and worksheets", "Package and pricing worksheet", "Final practical project: build a 30-day plan and pitch for a client", "Start Here guide with a suggested 4-week study plan"],
+      kind: "post", demo: { slides: [ { tone: "accent", text: "Module 3 · Building a strategy", small: "Lesson 3.1" }, { tone: "paper", text: "Goal → audience → pillars → plan", small: "02 / 06" }, { tone: "soft", text: "Report: reach up 38%", small: "Sample report" } ] } },
+
+    { id: "web-toolkit", name: "The Website Launch Toolkit", cat: "Websites", type: "Toolkit", price: 19,
+      img: "../shared/img/shop-web-toolkit.jpg", buyUrl: "",
+      fmt: "Word · Excel · PDF",
+      desc: "Plan, write, check and launch a website with confidence. Step-by-step planning documents and checklists that take you from first idea to a live, maintained site.",
+      who: "Small business owners building their own website, and freelancers who build websites for clients.",
+      items: ["Website planning workbook", "Website discovery questionnaire", "Sitemap planner", "Website content planning worksheet", "Homepage structure guide with a section-by-section layout", "Website design checklist", "Mobile responsiveness checklist", "Website launch checklist", "Website handover checklist", "Website maintenance planner (Excel)", "Start Here guide explaining how to use every file"],
+      kind: "doc", demo: { title: "Website launch checklist", sub: "Tick every item before you go live", list: ["Every page has a clear heading and button", "Contact form sends to the right inbox", "Site checked on a phone, tablet and laptop", "Page titles and descriptions written", "Domain connected and secure (https)"], check: true, done: 3 } },
+
+    { id: "web-course", name: "Website Design From Scratch – Mini Course", cat: "Websites", type: "Mini course", price: 69,
+      img: "../shared/img/shop-web-course.jpg", buyUrl: "",
+      fmt: "PDF · Word · Excel",
+      desc: "A practical, non-technical course that teaches you how to plan, design and launch a professional website yourself, and explains the design decisions behind it, not just which buttons to click.",
+      who: "Complete beginners, small business owners and aspiring freelance web designers. No coding needed.",
+      items: ["11 full modules with step-by-step tutorials", "Platform comparison to help you choose the right builder", "Layout, colour and typography lessons with visual examples", "Homepage layout examples, section by section", "About, Services and Contact page formulas", "Mobile, SEO and testing lessons in plain language", "Course workbook with space for every exercise", "Website planning worksheets and design checklists", "Final project: plan, build and publish your own website", "Start Here guide with a suggested 4-week study plan"],
+      kind: "doc", demo: { title: "Module 5 · Designing a homepage", sub: "The six sections every homepage needs", list: ["1 · Hero: who you help and one clear button", "2 · Proof: logos, reviews or results", "3 · Services: three short cards", "4 · About: a friendly photo and story", "5 · Call to action, then footer"] } },
+
+    { id: "onboarding", name: "The Client Onboarding Bundle", cat: "Business", type: "Bundle", price: 17,
+      img: "../shared/img/shop-onboarding-bundle.jpg", buyUrl: "",
+      fmt: "Word · Excel · PDF",
+      desc: "Give every new client a smooth, professional start, from the first welcome email to a warm goodbye. Editable documents that make you look organised and help you avoid misunderstandings.",
+      who: "Freelancers, virtual assistants, designers, consultants and other service providers.",
+      items: ["Client welcome email templates", "Client discovery questionnaire", "Client information form", "Project brief template", "Service agreement template and agreement checklist (a starting point — have it reviewed by a legal professional before use)", "Client onboarding checklist", "Project timeline template (Excel)", "Feedback and revision form", "Client offboarding checklist", "Thank-you and follow-up email templates", "Start Here guide explaining how to use every file"],
+      kind: "doc", demo: { title: "Welcome — let's get started!", sub: "Client onboarding checklist", check: true, done: 3, list: ["Agreement signed", "Discovery questionnaire complete", "Project brief approved", "Kick-off call booked", "Deposit invoice paid"] } },
+
+    { id: "organisation", name: "The Business Organisation Bundle", cat: "Business", type: "Bundle", price: 19,
+      img: "../shared/img/shop-organisation-bundle.jpg", buyUrl: "",
+      fmt: "Excel · Word · PDF",
+      desc: "One connected spreadsheet system to run your business week by week: a live dashboard, projects, tasks, clients, expenses and goals, plus printable planning and review pages.",
+      who: "Freelancers, entrepreneurs and small business owners who want everything in one organised place.",
+      items: ["Business dashboard that updates automatically from your other sheets", "Project management tracker", "Task and deadline tracker with overdue flags", "Client management spreadsheet", "Business expenses tracker with monthly totals", "Monthly goal tracker with progress bars", "Weekly planning sheet", "Monthly review worksheet", "Productivity planner", "Business organisation checklist", "Start Here guide explaining how to use every file"],
+      kind: "dashboard", demo: { file: "Business Organisation System.xlsx", title: "Business Dashboard",
+        cols: [["Projects", ["3 active", "1 due this week"]], ["Tasks", ["12 open", "2 overdue"]], ["Money", ["Expenses $640", "Goal 70% done"]]] } }
   ]
 };

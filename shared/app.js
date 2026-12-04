@@ -63,6 +63,14 @@
   window.KEPT_PREVIEW = preview;
   // Realistic mock-up (shared/mockups.js) when available, simple SVG otherwise.
   const pic = (p, opts) => (window.KEPT_MOCK && window.KEPT_MOCK(p, opts)) || preview(p.kind, p.name);
+  // Product thumbnail: the product image, or a drawn cover when no image is set.
+  const thumb = (p) => p.img
+    ? `<img src="${esc(p.img)}" alt="${esc(p.name)} cover" loading="lazy">`
+    : `<span class="prod__cover"><span class="prod__cover-type">${esc(p.type)}</span><span class="prod__cover-name">${esc(p.name)}</span><span class="prod__cover-mock">${pic(p, { badge: false })}</span><span class="prod__cover-foot">Editable · Instant download</span></span>`;
+  // Buy button: goes to the product's checkout page once buyUrl is set.
+  const buyBtn = (p, cls = "") => p.buyUrl
+    ? `<a class="btn btn--primary ${cls}" href="${esc(p.buyUrl)}" target="_blank" rel="noopener">Buy now · ${usd(p.price)}</a>`
+    : `<button class="btn btn--primary ${cls}" data-buy="${esc(p.id)}">Buy now · ${usd(p.price)}</button>`;
 
   /* ---------- Renderers ---------- */
   const R = {
@@ -134,19 +142,6 @@
         </${tag}>`;
       }).join("");
     },
-    bundles(el) {
-      el.innerHTML = K.bundles.map((b, i) => `
-        <article class="bundle${b.featured ? " bundle--featured" : ""}" data-reveal style="--d:${i * 90}ms">
-          <div class="bundle__preview">${pic(b)}</div>
-          <div class="bundle__body">
-            ${b.featured ? `<span class="pkg__badge">Best value</span>` : ""}
-            <h3 class="bundle__name">${esc(b.name)}</h3>
-            <p class="bundle__price"><strong>${usd(b.price)}</strong> <s>${usd(b.was)}</s></p>
-            <ul class="bundle__list">${b.items.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
-            <button class="btn ${b.featured ? "btn--primary" : "btn--ghost"}" data-open-product="bundle:${i}">Preview bundle</button>
-          </div>
-        </article>`).join("");
-    },
     filters(el) {
       const cats = ["All", ...new Set(K.products.map((p) => p.cat))];
       el.setAttribute("role", "group");
@@ -166,15 +161,20 @@
     },
     products(el) {
       el.innerHTML = K.products.map((p, i) => `
-        <button class="prod" data-cat="${esc(p.cat)}" data-open-product="product:${i}" data-reveal style="--d:${(i % 6) * 60}ms">
-          <span class="prod__preview">${pic(p, { badge: false })}</span>
-          <span class="prod__body">
-            <span class="prod__cat">${esc(p.cat)}</span>
-            <span class="prod__name">${esc(p.name)}</span>
-            ${p.fmt ? `<span class="prod__fmt">${esc(p.fmt)} · instant download</span>` : ""}
-            <span class="prod__foot"><span class="prod__price">${usd(p.price)} <small>${zar(p.price)}</small></span><span class="prod__view">Preview</span></span>
-          </span>
-        </button>`).join("");
+        <article class="prod" data-cat="${esc(p.cat)}" data-reveal style="--d:${(i % 4) * 70}ms">
+          <button class="prod__thumb" data-open-product="product:${i}" aria-label="View details of ${esc(p.name)}">${thumb(p)}</button>
+          <div class="prod__body">
+            <span class="prod__cat">${esc(p.type)} · ${esc(p.cat)}</span>
+            <h3 class="prod__name">${esc(p.name)}</h3>
+            <p class="prod__desc">${esc(p.desc)}</p>
+            <span class="prod__fmt">${esc(p.fmt)} · instant download</span>
+            <div class="prod__foot">
+              <span class="prod__price">${usd(p.price)} <small>USD</small></span>
+              <button class="btn btn--ghost btn--sm" data-open-product="product:${i}">Details</button>
+            </div>
+            ${buyBtn(p, "btn--sm prod__buy")}
+          </div>
+        </article>`).join("");
     },
     topics(el) {
       const opts = ["A free 30-minute discovery call"];
@@ -291,24 +291,36 @@
   document.addEventListener("click", (e) => {
     const b = e.target.closest("[data-open-product]");
     if (b) {
-      const [type, i] = b.dataset.openProduct.split(":");
-      const p = type === "bundle" ? K.bundles[i] : K.products[i];
+      const p = K.products[b.dataset.openProduct.split(":")[1]];
       openModal(`
         <div class="pmodal">
-          <div class="pmodal__preview">${pic(p)}</div>
+          <div class="pmodal__media">
+            <div class="pmodal__thumb">${thumb(p)}</div>
+            <p class="pmodal__h">Look inside</p>
+            <div class="pmodal__preview">${pic(p)}</div>
+          </div>
           <div class="pmodal__info">
-            <span class="prod__cat">${type === "bundle" ? "Bundle" : esc(p.cat)} · instant download${p.fmt ? " · " + esc(p.fmt) : ""}</span>
+            <span class="prod__cat">${esc(p.type)} · ${esc(p.fmt)} · instant download</span>
             <h2 class="pmodal__name">${esc(p.name)}</h2>
-            <p class="pmodal__price">${usd(p.price)} <small>${zar(p.price)}</small></p>
-            <h3 class="pmodal__h">What's included</h3>
+            <p class="pmodal__price">${usd(p.price)} <small>USD</small></p>
+            <p class="pmodal__desc">${esc(p.desc)}</p>
+            <h3 class="pmodal__h">What you receive</h3>
             <ul class="pkg__list">${p.items.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
-            <button class="btn btn--primary pmodal__buy" data-buy>Buy &amp; download</button>
-            <p class="pmodal__note" hidden>Secure checkout with PayFast, Yoco or PayPal is being connected. Your download link is emailed instantly after payment.</p>
+            <h3 class="pmodal__h">Who it's for</h3>
+            <p class="pmodal__who">${esc(p.who)}</p>
+            ${buyBtn(p, "pmodal__buy")}
+            <p class="pmodal__note">${p.buyUrl ? "Secure checkout. Your download link is emailed to you straight after payment." : ""}</p>
           </div>
         </div>`);
       return;
     }
-    if (e.target.closest("[data-buy]")) { const n = $(".pmodal__note", modal); if (n) n.hidden = false; return; }
+    const buy = e.target.closest("[data-buy]");
+    if (buy) {
+      // No checkout link yet: say so honestly and offer email ordering.
+      const p = K.products.find((x) => x.id === buy.dataset.buy);
+      openModal(`<div class="policy"><h2>Checkout opens soon</h2><p>Online checkout for <strong>${esc(p.name)}</strong> (${usd(p.price)} USD) is being set up. To buy it now, email <a href="mailto:${K.brand.email}?subject=${encodeURIComponent("Order: " + p.name)}">${esc(K.brand.email)}</a> and you'll receive a secure payment link and your download.</p></div>`);
+      return;
+    }
     const pol = e.target.closest("[data-policy]");
     if (pol) {
       e.preventDefault();

@@ -4,3 +4,7 @@ Thumbs.db
 
 # Paid shop products — never publish these to the public repo
 Templates/
+
+# Paid digital products and their sources — never publish these to the public repo
+Kept Office – Digital Products/
+Product Sources/
