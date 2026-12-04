@@ -27,7 +27,7 @@ window.KEPT = {
     analytics:  "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80",
     webdesign:  "../shared/img/website-design.jpg",
     meeting:    "https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=1200&q=80",
-    restaurant: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=80",
+    restaurant: "../shared/img/eo-hero.jpg",
     salon:      "../shared/img/lumiere-reception.jpg",
     salonSpa:   "../shared/img/lumiere-massage.jpg",
     salonLaser: "../shared/img/lumiere-laser.jpg",
@@ -85,7 +85,7 @@ window.KEPT = {
   ],
 
   samples: [
-    { name: "Emerald & Olive", type: "Restaurant", img: "restaurant", url: "https://hello6197744.wixsite.com/emerald", domain: "emeraldandolive.co.za" },
+    { name: "Emerald & Olive", type: "Restaurant", img: "restaurant", url: "", preview: "emerald", wix: "https://hello6197744.wixsite.com/emerald", domain: "emeraldandolive.co.za" },
     { name: "Lumière Beauty", type: "Beauty salon", img: "salon", url: "", preview: "lumiere", domain: "lumierebeauty.co.za" },
     { name: "Atlantic Keys", type: "Estate agency", img: "estate", url: "", domain: "atlantickeys.co.za" }
   ],

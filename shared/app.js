@@ -291,7 +291,49 @@
   modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
 
   /* Short scrollable preview of a sample website (fictional business) */
+  const eoDishes = [
+    ["scallops", "Seared Scallops", "Golden-seared scallops served on creamy risotto, finished with fresh herbs and delicate seasonal garnishes."],
+    ["steak", "Herb-Crusted Steak", "Tender, perfectly seared steak with a fragrant herb crust, roasted garlic and a rich pan jus."],
+    ["salmon", "Seared Salmon", "Beautifully seared salmon served with seasonal vegetables and a fresh herb dressing."],
+    ["lobster", "Lobster", "Succulent lobster finished with a delicate butter sauce, fresh lemon and seasonal accompaniments."],
+    ["cheesecake", "Berry Cheesecake", "Creamy cheesecake finished with fresh berries and a vibrant raspberry sauce."],
+    ["salad", "Fig and Goat Cheese Salad", "Fresh seasonal greens, ripe figs, creamy goat cheese and jewel-like pomegranate seeds."]
+  ];
   const sitePreviews = {
+    emerald: () => `
+      <div class="sitepv" aria-label="Preview of the Emerald &amp; Olive sample website">
+        <div class="browser sitepv__frame">
+          <div class="browser__bar"><i></i><i></i><i></i><span class="browser__url">emeraldandolive.co.za</span></div>
+          <div class="sitepv__scroll eo" tabindex="0">
+            <header class="eo-hero">
+              <img src="${K.img.restaurant}" alt="The Emerald &amp; Olive dining room with emerald velvet seating, brass lamps and a city view at dusk">
+              <nav class="eo-nav"><b>Emerald &amp; Olive</b><span>Our Story · The Experience · Menu · Reservations</span></nav>
+            </header>
+            <section class="eo-intro">
+              <h2>Emerald &amp; Olive</h2>
+              <p class="eo-tag">An Artful Expression of Fine Dining.</p>
+              <p>Where nature’s finest ingredients meet culinary artistry. An intimate dining experience defined by elegance, seasonality and exceptional craftsmanship.</p>
+              <div class="eo-btns"><span class="eo-btn">Discover Our Menu</span><span class="eo-btn eo-btn--solid">Reserve a Table</span></div>
+            </section>
+            <section class="eo-dishes">
+              <p class="eo-eyebrow">Signature Dishes</p>
+              <h3>Rooted in Nature. Refined by Artistry.</h3>
+              <div class="eo-grid">${eoDishes.map(([k, n, d], i) => `
+                <figure class="eo-dish">
+                  <img src="../shared/img/eo-${k}.jpg" alt="${esc(n)}" loading="lazy" width="484" height="266">
+                  <figcaption><small>0${i + 1}</small><b>${esc(n)}</b><span>${esc(d)}</span></figcaption>
+                </figure>`).join("")}
+              </div>
+            </section>
+            <section class="eo-book">
+              <h3>Your Table Awaits</h3>
+              <p>Experience the art of fine dining at Emerald &amp; Olive. We invite you to reserve your place for an intimate evening of culinary craftsmanship and refined hospitality.</p>
+              <span class="eo-btn eo-btn--solid">Book a Table</span>
+            </section>
+          </div>
+        </div>
+        <p class="sitepv__note">Preview of a sample website for a fictional business. Scroll inside the frame to see more.</p>
+      </div>`,
     lumiere: () => `
       <div class="sitepv" aria-label="Preview of the Lumière Beauty sample website">
         <div class="browser sitepv__frame">

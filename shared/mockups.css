@@ -319,3 +319,36 @@
   .lb-row img, .lb-row--flip img { order: 0; min-height: 0; aspect-ratio: 1 / 1; }
   .lb-copy { padding: 28px 22px 32px; }
 }
+
+/* ---------- Sample website preview (Emerald & Olive) ---------- */
+.sitepv__scroll.eo { background: #f6f1e8; color: #2a2620; scrollbar-color: #b08d57 #f6f1e8; }
+.eo h2, .eo h3 { font-family: "DM Serif Display", Georgia, serif; font-weight: 400; }
+.eo-hero { position: relative; background: #0f0d0b; }
+.eo-hero img { display: block; width: 100%; aspect-ratio: 1536 / 419; object-fit: cover; }
+.eo-nav { position: absolute; inset: 0 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 22px 34px; font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: #efe6d4; background: linear-gradient(180deg, rgba(10,9,8,.75), transparent); }
+.eo-nav b { font-family: "DM Serif Display", Georgia, serif; font-weight: 400; font-style: italic; font-size: 1.15rem; letter-spacing: .02em; text-transform: none; color: #f3e7cc; }
+.eo-intro { padding: 40px 24px 46px; text-align: center; background: #14120f; color: #d9d0bf; }
+.eo-intro h2 { margin: 0 0 6px; font-size: clamp(2rem, 4.4vw, 2.9rem); font-style: italic; color: #f6efe3; }
+.eo-tag { margin: 0 0 14px; font-size: .74rem; letter-spacing: .24em; text-transform: uppercase; color: #c2a165; }
+.eo-intro p:not(.eo-tag) { max-width: 52ch; margin: 0 auto 24px; font-size: .95rem; }
+.eo-btns { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.eo-btn { display: inline-block; padding: 11px 22px; border: 1px solid #c2a165; border-radius: 2px; color: #f3e7cc; font-size: .74rem; letter-spacing: .16em; text-transform: uppercase; }
+.eo-btn--solid { background: #1f4a3c; border-color: #1f4a3c; color: #f6efe3; }
+.eo-dishes { padding: 46px 26px 50px; text-align: center; }
+.eo-eyebrow { margin: 0 0 8px; font-size: .72rem; letter-spacing: .24em; text-transform: uppercase; color: #1f4a3c; }
+.eo-dishes h3 { margin: 0 0 30px; font-size: clamp(1.5rem, 3vw, 2rem); color: #1d1a16; }
+.eo-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px 20px; text-align: left; }
+.eo-dish { margin: 0; }
+.eo-dish img { display: block; width: 100%; height: auto; aspect-ratio: 484 / 266; object-fit: cover; border-radius: 3px; box-shadow: 0 16px 30px -22px rgba(40,25,10,.55); }
+.eo-dish figcaption { padding: 12px 2px 0; display: grid; gap: 4px; }
+.eo-dish small { font-size: .68rem; letter-spacing: .2em; color: #b08d57; }
+.eo-dish b { font-family: "DM Serif Display", Georgia, serif; font-weight: 400; font-size: 1.15rem; color: #1d1a16; }
+.eo-dish span { font-size: .84rem; line-height: 1.5; color: #5f574b; }
+.eo-book { padding: 46px 24px 52px; text-align: center; background: #14120f; color: #d9d0bf; border-top: 1px solid rgba(194,161,101,.3); }
+.eo-book h3 { margin: 0 0 12px; font-size: 1.8rem; color: #f6efe3; }
+.eo-book p { max-width: 50ch; margin: 0 auto 22px; font-size: .92rem; }
+@media (max-width: 760px) { .eo-grid { grid-template-columns: 1fr 1fr; } .eo-nav span { display: none; } }
+@media (max-width: 480px) {
+  .eo-grid { grid-template-columns: 1fr; }
+  .eo-hero img { aspect-ratio: 16 / 10; object-position: 58% 50%; }
+}
