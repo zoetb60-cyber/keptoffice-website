@@ -124,14 +124,18 @@ h1 em, h2 em { font-style: italic; color: var(--accent); }
 .footer { border-top: 1px solid var(--gold-soft); }
 .logo__mark circle { stroke: var(--gold); }
 
-/* ---------- Home hero: landscape image shown in full (no cropping) ---------- */
+/* ---------- Home hero: landscape image shown in full, as a framed print ---------- */
 .hero__grid--wide { grid-template-columns: .85fr 1.15fr; }
-.hero__art--wide { aspect-ratio: 3 / 2; max-width: 720px; }
-.hero__art--wide .hero__blob { inset: 10% -4% -8% 8%; }
-.hero__art--wide .hero__arch { inset: 0; border-radius: 16px; background: var(--blush-2); }
-.hero__art--wide .hero__arch img { object-fit: contain; object-position: center; }
-.hero__art--wide .float { display: none; }   /* the cards would cover parts of the picture */
+.hero__art--wide { aspect-ratio: auto; max-width: 700px; padding: 78px 0; }
+.hero__art--wide .hero__blob { inset: 6% -7% 0 14%; }
+.hero__art--wide .hero__arch { position: relative; inset: auto; padding: 10px; background: #fff; border-radius: 26px; overflow: visible; }
+.hero__art--wide .hero__arch img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; object-position: center; border-radius: 17px; }
+.hero__art--wide .float--a { left: -34px; right: auto; top: auto; bottom: 4px; }
+.hero__art--wide .float--b { right: -18px; left: auto; top: 4px; bottom: auto; }
+.hero__art--wide .float--c { display: none; }
 @media (max-width: 900px) {
   .hero__grid--wide { grid-template-columns: 1fr; }
-  .hero__art--wide { max-width: 100%; }
+  .hero__art--wide { max-width: 100%; padding: 78px 0; }
+  .hero__art--wide .float--a { left: 0; }
+  .hero__art--wide .float--b { right: 0; }
 }
