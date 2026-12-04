@@ -31,7 +31,8 @@ window.KEPT = {
     salon:      "https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1200&q=80",
     estate:     "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1200&q=80",
     capetown:   "https://images.unsplash.com/photo-1580060839134-75a5edca2e99?auto=format&fit=crop&w=1400&q=80",
-    executive:  "../shared/img/executive-support.jpg"
+    executive:  "../shared/img/executive-support.jpg",
+    shopCover:  "../shared/img/shop-cover.webp"
   },
 
   services: [
@@ -41,7 +42,7 @@ window.KEPT = {
       text: "Designed posts, Reels and a content calendar you approve, scheduled ahead every month.", from: 300, unit: "/mo" },
     { tab: "websites", title: "Websites", img: "webdesign",
       text: "A polished, mobile-friendly business website with booking and enquiry forms. Live in 14 days.", from: 500, unit: " once-off" },
-    { tab: "shop", title: "Shop", img: "notebook",
+    { tab: "shop", title: "Shop", img: "shopCover",
       text: "Toolkits, templates and mini-courses for assistants, social media managers and website builders.", from: 17, unit: "" }
   ],
 
