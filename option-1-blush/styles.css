@@ -279,3 +279,61 @@ html:not(.has-fine-pointer) .spot::after {
 /* About section without a photo: one centred column */
 .about--solo { grid-template-columns: 1fr; max-width: 760px; margin-inline: auto; text-align: center; }
 .about--solo .lede { margin-inline: auto; }
+
+/* ---------- Menu glow: soft champagne light on hover and on the current page ---------- */
+.nav a { transition: color .3s ease, background-color .3s ease, box-shadow .4s ease, text-shadow .4s ease; }
+.nav a:hover, .nav a:focus-visible {
+  color: var(--ink);
+  background: radial-gradient(120% 140% at 50% 100%, rgba(240, 222, 186, .55), var(--blush) 70%);
+  box-shadow: 0 0 0 1px rgba(200, 169, 106, .35), 0 6px 18px -8px rgba(200, 169, 106, .6);
+  text-shadow: 0 0 14px rgba(214, 186, 128, .55);
+}
+.nav a.is-active {
+  box-shadow: 0 0 0 1px rgba(200, 169, 106, .45), 0 8px 22px -10px rgba(200, 169, 106, .7), inset 0 0 12px rgba(255, 240, 210, .6);
+}
+.header__cta { box-shadow: 0 8px 20px -10px rgba(163, 93, 105, .7), 0 0 0 1px rgba(200, 169, 106, .35); }
+@media (max-width: 900px) { .nav { background: #fff; } }
+
+/* ---------- The same soft champagne glow on everything clickable ---------- */
+/* Plain text links (offer bar, footer, contact e-mail, Instagram, policies) */
+.offer a, .footer a:not(.logo), .contact__email, .footer__ig, .about__copy a:not(.btn), .note a, .muted a {
+  transition: color .3s ease, text-shadow .4s ease, text-decoration-color .3s ease;
+  text-decoration-color: transparent; text-underline-offset: 4px;
+}
+.offer a:hover, .footer a:not(.logo):hover, .contact__email:hover, .footer__ig:hover,
+.offer a:focus-visible, .footer a:not(.logo):focus-visible, .contact__email:focus-visible, .footer__ig:focus-visible {
+  color: var(--accent-hover); text-decoration: underline; text-decoration-color: var(--gold);
+  text-shadow: 0 0 14px rgba(214, 186, 128, .6);
+}
+/* Logo */
+.logo { transition: filter .4s ease; }
+.logo:hover, .logo:focus-visible { filter: drop-shadow(0 0 10px rgba(214, 186, 128, .55)); }
+/* Shop filter chips */
+.chip { transition: color .3s ease, background-color .3s ease, border-color .3s ease, box-shadow .4s ease; }
+.chip:hover, .chip:focus-visible {
+  border-color: var(--gold); background: radial-gradient(120% 140% at 50% 100%, rgba(240, 222, 186, .5), #fff 70%);
+  box-shadow: 0 6px 18px -8px rgba(200, 169, 106, .65);
+}
+.chip.is-active:hover { background: var(--accent); box-shadow: 0 0 0 1px rgba(200, 169, 106, .5), 0 8px 20px -8px rgba(200, 169, 106, .7); }
+/* FAQ questions */
+.faq__item { transition: border-color .35s ease, box-shadow .4s ease; }
+.faq__item:hover, .faq__item:focus-within, .faq__item[open] {
+  border-color: rgba(200, 169, 106, .55); box-shadow: 0 0 0 1px rgba(200, 169, 106, .22), 0 12px 28px -20px rgba(200, 169, 106, .7);
+}
+.faq__item summary { transition: background-color .3s ease; }
+.faq__item summary:hover { background: radial-gradient(80% 160% at 0% 50%, rgba(240, 222, 186, .35), transparent 70%); }
+/* Sample-website cards */
+.sample:hover .browser, .sample:focus-visible .browser {
+  border-color: rgba(200, 169, 106, .55);
+  box-shadow: 0 0 0 1px rgba(200, 169, 106, .3), 0 30px 54px -32px rgba(122, 63, 74, .5), 0 14px 34px -20px var(--gold-glow);
+}
+/* Small round controls: menu button, modal close, card arrows */
+.nav-toggle, .modal__close { transition: box-shadow .4s ease, border-color .3s ease; }
+.nav-toggle:hover, .modal__close:hover, .nav-toggle:focus-visible, .modal__close:focus-visible {
+  border-color: var(--gold); box-shadow: 0 0 0 3px rgba(200, 169, 106, .16), 0 0 16px rgba(200, 169, 106, .45);
+}
+/* Form fields: a gold glow when you click into them */
+input:hover, select:hover, textarea:hover { border-color: rgba(200, 169, 106, .6); }
+input:focus, select:focus, textarea:focus { border-color: var(--gold); box-shadow: 0 0 0 4px rgba(200, 169, 106, .16), 0 0 18px -4px rgba(200, 169, 106, .55); }
+/* Keyboard focus ring in champagne instead of plain rose */
+:root { --focus: var(--gold); }
