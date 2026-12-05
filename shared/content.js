@@ -57,9 +57,9 @@ window.KEPT = {
   packages: {
     executive: [
       { name: "Essentials", price: 450,
-        items: ["Weekly inbox clean-up", "Reply templates", "Calendar scheduling", "Travel research and itineraries", "Weekly priorities summary"] },
+        items: ["Weekly inbox clean-up", "Reply templates", "Calendar scheduling", "Basic admin", "Replying to emails on your behalf", "Weekly priorities summary"] },
       { name: "Professional", price: 800, featured: true,
-        items: ["Everything in Essentials", "Meeting agendas and minutes", "Documents, slides and reports", "Excel trackers for stock, invoices and records", "Follow-up emails"] },
+        items: ["Everything in Essentials", "Meeting agendas and minutes", "Documents, slides and reports", "Excel trackers for stock, invoices and records", "Follow-up emails", "Travel research and itineraries"] },
       { name: "Executive", price: 1400,
         items: ["Everything in Professional", "Project trackers", "Research reports and SOPs", "Monthly planning call", "Priority turnaround"] }
     ],
