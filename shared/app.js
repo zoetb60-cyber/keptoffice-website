@@ -9,11 +9,98 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const zar = (usd) => "≈ R" + Math.round(usd * K.brand.zarRate).toLocaleString("en-ZA").replace(/\s/g, ",");
   const usd = (n) => "$" + n.toLocaleString("en-US");
   const store = {
     get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
     set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* ignore */ } }
+  };
+
+  /* ---------- Currency display ----------
+     Every price in content.js stays in US dollars (the source of truth).
+     Prices are only converted for display; nothing is ever saved back. */
+  const FX = {
+    list: [["ZAR", "South African Rand", "R"], ["USD", "US Dollar", "$"], ["GBP", "British Pound", "£"], ["EUR", "Euro", "€"],
+           ["AED", "UAE Dirham", "AED "], ["AUD", "Australian Dollar", "A$"], ["CAD", "Canadian Dollar", "C$"]],
+    // Used only until live rates load (or if they can't be reached)
+    fallback: { USD: 1, ZAR: K.brand.zarRate, GBP: 0.79, EUR: 0.92, AED: 3.6725, AUD: 1.53, CAD: 1.39 },
+    rates: null, live: false, cur: "USD"
+  };
+  FX.codes = FX.list.map((c) => c[0]);
+  FX.sym = (c) => (FX.list.find((x) => x[0] === c) || [, , "$"])[2];
+  FX.name = (c) => (FX.list.find((x) => x[0] === c) || [, c])[1];
+  FX.rate = (c) => (FX.rates && FX.rates[c]) || FX.fallback[c] || 1;
+  FX.fmt = (n, c) => {
+    const v = n * FX.rate(c);
+    const r = c === "USD" ? v : v >= 1000 ? Math.round(v / 10) * 10 : Math.round(v);
+    return FX.sym(c) + r.toLocaleString("en-US", { maximumFractionDigits: c === "USD" ? 2 : 0 });
+  };
+  try {
+    const cached = JSON.parse(store.get("ko-fx-rates") || "null");
+    if (cached && cached.rates) { FX.rates = cached.rates; FX.live = true; FX.time = cached.t; }
+  } catch (e) { /* ignore */ }
+  // Suggest a currency from the visitor's time zone and language (no location lookup, nothing sent anywhere)
+  FX.detect = () => {
+    const euro = "AT BE CY DE EE ES FI FR GR HR IE IT LT LU LV MT NL PT SI SK".split(" ");
+    const byRegion = (r) => ({ ZA: "ZAR", US: "USD", GB: "GBP", AE: "AED", AU: "AUD", CA: "CAD" })[r] || (euro.includes(r) ? "EUR" : null);
+    let tz = "";
+    try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) { /* ignore */ }
+    const tzMap = { "Africa/Johannesburg": "ZAR", "Europe/London": "GBP", "Asia/Dubai": "AED" };
+    if (tzMap[tz]) return tzMap[tz];
+    if (/^Australia\//.test(tz)) return "AUD";
+    if (/^America\/(Toronto|Vancouver|Edmonton|Winnipeg|Halifax|St_Johns|Regina|Moncton|Whitehorse|Yellowknife|Iqaluit)$/.test(tz)) return "CAD";
+    const euroTz = /^Europe\/(Vienna|Brussels|Nicosia|Berlin|Tallinn|Madrid|Helsinki|Paris|Athens|Zagreb|Dublin|Rome|Vilnius|Luxembourg|Riga|Malta|Amsterdam|Lisbon|Ljubljana|Bratislava)$/;
+    if (euroTz.test(tz)) return "EUR";
+    for (const l of navigator.languages || [navigator.language || ""]) {
+      const m = /-([A-Z]{2})\b/i.exec(l);
+      if (m && byRegion(m[1].toUpperCase())) return byRegion(m[1].toUpperCase());
+    }
+    if (/^America\//.test(tz)) return "USD";
+    return "USD";
+  };
+  const saved = store.get("ko-currency");
+  // Only pages with a currency selector convert prices; the others keep showing US dollars
+  if (document.querySelector("[data-currency]")) FX.cur = FX.codes.includes(saved) ? saved : FX.detect();
+
+  // Price markup: a span that knows its US dollar amount, so it can be re-drawn in any currency
+  const money = (n, pre = "", suf = "") => `<span class="money" data-usd="${n}" data-pre="${esc(pre)}" data-suf="${esc(suf)}">${esc(pre)}${FX.fmt(n, FX.cur)}${esc(suf)}</span>`;
+  // Second line under a price: the rand estimate when showing US dollars, otherwise the US dollar price it comes from
+  const altPrice = (n, pre = "", suf = "") => `<span class="money-alt" data-usd="${n}" data-pre="${esc(pre)}" data-suf="${esc(suf)}"></span>`;
+  // Amounts that are charged in US dollars (buy buttons)
+  const usdTag = (n) => `<span class="money-usd" data-usd="${n}">${usd(n)}</span>`;
+  const codeTag = () => `<small class="money-code">${FX.cur}</small>`;
+  FX.apply = () => {
+    const c = FX.cur;
+    $$(".money").forEach((el) => { el.textContent = (c === "USD" ? "" : "≈ ") + el.dataset.pre + FX.fmt(+el.dataset.usd, c) + el.dataset.suf; });
+    $$(".money-alt").forEach((el) => {
+      const n = +el.dataset.usd;
+      el.textContent = c === "USD"
+        ? "≈ " + el.dataset.pre + FX.fmt(n, "ZAR") + el.dataset.suf
+        : el.dataset.pre + usd(n) + " USD" + el.dataset.suf;
+    });
+    $$(".money-usd").forEach((el) => { el.textContent = usd(+el.dataset.usd) + (c === "USD" ? "" : " USD"); });
+    $$(".money-code").forEach((el) => { el.textContent = c === "USD" ? "USD" : ""; });
+    $$("[data-fx-note]").forEach((el) => {
+      el.hidden = c === "USD";
+      el.innerHTML = `Prices shown in ${esc(FX.name(c))} (${c}) are indicative only. They are converted from our US dollar prices at ${FX.live ? "current" : "recent"} exchange rates and may change. Your invoice or checkout confirms the final amount and the currency you pay in.${FX.live ? ` <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener">Rates by Exchange Rate API</a>` : ""}`;
+    });
+    $$("[data-currency]").forEach((s) => { s.value = c; FX.shortLabels(s); });
+  };
+  FX.shortLabels = (s) => $$("option", s).forEach((o) => { o.textContent = o.value; });
+  FX.longLabels = (s) => $$("option", s).forEach((o) => { o.textContent = o.value + " — " + FX.name(o.value); });
+  FX.load = () => {
+    const fresh = FX.time && Date.now() - FX.time < 12 * 3600e3;
+    if (fresh || !window.fetch) return;
+    fetch("https://open.er-api.com/v6/latest/USD")
+      .then((r) => r.json())
+      .then((d) => {
+        if (!d || d.result !== "success" || !d.rates) return;
+        const rates = {};
+        FX.codes.forEach((c) => { if (d.rates[c]) rates[c] = d.rates[c]; });
+        FX.rates = rates; FX.live = true; FX.time = Date.now();
+        store.set("ko-fx-rates", JSON.stringify({ t: FX.time, rates }));
+        FX.apply();
+      })
+      .catch(() => { /* keep the last known rates */ });
   };
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   let io; // IntersectionObserver for scroll reveals (created lazily)
@@ -69,8 +156,8 @@
     : `<span class="prod__cover"><span class="prod__cover-type">${esc(p.type)}</span><span class="prod__cover-name">${esc(p.name)}</span><span class="prod__cover-mock">${pic(p, { badge: false })}</span><span class="prod__cover-foot">Editable · Instant download</span></span>`;
   // Buy button: goes to the product's checkout page once buyUrl is set.
   const buyBtn = (p, cls = "") => p.buyUrl
-    ? `<a class="btn btn--primary ${cls}" href="${esc(p.buyUrl)}" target="_blank" rel="noopener">Buy now · ${usd(p.price)}</a>`
-    : `<button class="btn btn--primary ${cls}" data-buy="${esc(p.id)}">Buy now · ${usd(p.price)}</button>`;
+    ? `<a class="btn btn--primary ${cls}" href="${esc(p.buyUrl)}" target="_blank" rel="noopener">Buy now · ${usdTag(p.price)}</a>`
+    : `<button class="btn btn--primary ${cls}" data-buy="${esc(p.id)}">Buy now · ${usdTag(p.price)}</button>`;
 
   /* ---------- Renderers ---------- */
   const R = {
@@ -81,7 +168,7 @@
           <div class="svc__body">
             <h3 class="svc__title">${esc(s.title)}</h3>
             <p class="svc__text">${esc(s.text)}</p>
-            <span class="svc__from">From ${usd(s.from)}${s.unit}</span>
+            <span class="svc__from">From ${money(s.from)}${s.unit}</span>
             <span class="svc__arrow" aria-hidden="true">→</span>
           </div>
         </a>`).join("");
@@ -101,8 +188,8 @@
         <article class="pkg${p.featured ? " pkg--featured" : ""}" data-reveal style="--d:${i * 90}ms">
           ${p.featured ? `<span class="pkg__badge">${p.once ? "Live in 14 days" : "Most popular"}</span>` : ""}
           <h3 class="pkg__name">${esc(p.name)}</h3>
-          <p class="pkg__price"><span class="pkg__amt">${usd(p.price)}</span><span class="pkg__per">${p.once ? " once-off" : "/mo"}</span></p>
-          <p class="pkg__zar">${zar(p.price)}${p.once ? "" : " per month"}</p>
+          <p class="pkg__price"><span class="pkg__amt">${money(p.price)}</span><span class="pkg__per">${p.once ? " once-off" : "/mo"}</span></p>
+          <p class="pkg__zar">${altPrice(p.price, "", p.once ? "" : " per month")}</p>
           <ul class="pkg__list">${p.items.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
           <a class="btn ${p.featured ? "btn--primary" : "btn--ghost"} pkg__cta" href="#contact" data-tab-link="contact" data-topic="${esc(label + " — " + p.name)}">${p.once ? "Start my website" : "Choose " + esc(p.name)}</a>
         </article>`).join("");
@@ -111,12 +198,15 @@
       el.innerHTML = K.faq[el.dataset.service].map(([q, a]) => `
         <details class="faq__item">
           <summary><span>${esc(q)}</span><i class="faq__icon" aria-hidden="true"></i></summary>
-          <div class="faq__a"><p>${esc(a)}</p></div>
+          <div class="faq__a"><p>${esc(a).replace(/\$(\d[\d,]*)/g, (m, d) => money(+d.replace(/,/g, "")))}</p></div>
         </details>`).join("");
     },
     addons(el) {
-      el.innerHTML = K.addons.map((a) => `
-        <li class="addon"><span class="addon__name">${esc(a.name)}</span><span class="addon__price">${esc(a.price)}</span><small class="addon__zar">${zar(a.zar)}</small></li>`).join("");
+      el.innerHTML = K.addons.map((a) => {
+        const pre = a.price.startsWith("+") ? "+" : "", suf = /\/mo/.test(a.price) ? "/mo" : "";
+        return `
+        <li class="addon"><span class="addon__name">${esc(a.name)}</span><span class="addon__price">${money(a.zar, pre, suf)}</span><small class="addon__zar">${altPrice(a.zar, pre, suf)}</small></li>`;
+      }).join("");
     },
     samples(el) {
       el.innerHTML = K.samples.map((s, i) => {
@@ -171,7 +261,7 @@
             <p class="prod__desc">${esc(p.desc)}</p>
             <span class="prod__fmt">${esc(p.fmt)} · instant download</span>
             <div class="prod__foot">
-              <span class="prod__price">${usd(p.price)} <small>USD</small></span>
+              <span class="prod__price">${money(p.price)} ${codeTag()}</span>
               <button class="btn btn--ghost btn--sm" data-open-product="product:${i}">Details</button>
             </div>
             ${buyBtn(p, "btn--sm prod__buy")}
@@ -186,6 +276,28 @@
     }
   };
   $$("[data-render]").forEach((el) => R[el.dataset.render] && R[el.dataset.render](el));
+
+  /* ---------- Currency selector + notes ---------- */
+  // A short note under each set of packages and under the shop (shown only when a currency other than USD is chosen)
+  $$('[data-render="packages"], [data-render="products"]').forEach((el) => el.insertAdjacentHTML("afterend", '<p class="fx-note" data-fx-note hidden></p>'));
+  $$("[data-usd-static]").forEach((el) => { el.outerHTML = money(+el.dataset.usdStatic); });
+  $$("[data-currency]").forEach((s) => {
+    s.innerHTML = FX.codes.map((c) => `<option value="${c}">${c}</option>`).join("");
+    s.title = "Show prices in another currency";
+    const open = () => FX.longLabels(s);
+    s.addEventListener("mousedown", open);
+    s.addEventListener("focus", open);
+    s.addEventListener("keydown", open);
+    s.addEventListener("blur", () => FX.shortLabels(s));
+    s.addEventListener("change", () => {
+      FX.cur = s.value;
+      store.set("ko-currency", FX.cur);
+      FX.apply();
+      s.blur();
+    });
+  });
+  FX.apply();
+  if (document.querySelector("[data-currency]")) FX.load();
   $$("[data-offer]").forEach((el) => (el.textContent = K.brand.offer));
   $$("[data-email]").forEach((el) => { el.textContent = K.brand.email; if (el.tagName === "A") el.href = "mailto:" + K.brand.email; });
   $$("[data-booking]").forEach((el) => { el.href = K.brand.bookingUrl; el.target = "_blank"; el.rel = "noopener"; });
@@ -282,6 +394,7 @@
   const mContent = $(".modal__content", modal);
   const openModal = (html) => {
     mContent.innerHTML = html;
+    FX.apply();
     if (modal.showModal) modal.showModal(); else modal.setAttribute("open", "");
     document.body.classList.add("modal-open");
   };
@@ -399,7 +512,8 @@
           <div class="pmodal__info">
             <span class="prod__cat">${esc(p.type)} · ${esc(p.fmt)} · instant download</span>
             <h2 class="pmodal__name">${esc(p.name)}</h2>
-            <p class="pmodal__price">${usd(p.price)} <small>USD</small></p>
+            <p class="pmodal__price">${money(p.price)} ${codeTag()}</p>
+            <p class="fx-note fx-note--left" data-fx-note hidden></p>
             <p class="pmodal__desc">${esc(p.desc)}</p>
             <h3 class="pmodal__h">What you receive</h3>
             <ul class="pkg__list">${p.items.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>

@@ -532,3 +532,30 @@ input:focus, select:focus, textarea:focus { border-color: var(--gold); box-shado
   .step::after, .cta-band::after, .lead::after, .hero__stage::after { display: none; }
   .step:hover, .cta-band:hover, .lead:hover, .hero__art--wide:hover .hero__arch { transform: none; translate: none; }
 }
+
+/* ---------- Currency selector ---------- */
+.fx { position: relative; flex: none; display: inline-flex; align-items: center; }
+.fx::after {
+  content: ""; position: absolute; right: 12px; top: 50%; width: 6px; height: 6px; margin-top: -4px; pointer-events: none;
+  border-right: 1.5px solid var(--gold); border-bottom: 1.5px solid var(--gold); transform: rotate(45deg);
+}
+.fx__select {
+  appearance: none; -webkit-appearance: none; cursor: pointer;
+  font: inherit; font-size: .8rem; font-weight: 700; letter-spacing: .06em; color: var(--ink);
+  padding: 8px 30px 8px 14px; min-height: 38px; border-radius: 999px;
+  border: 1px solid var(--gold-soft); background: linear-gradient(180deg, #fff, var(--blush));
+  transition: border-color .3s ease, box-shadow .4s ease;
+}
+.fx__select:hover, .fx__select:focus-visible { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(200, 169, 106, .16), 0 0 18px -4px var(--gold-glow); outline: none; }
+.fx__select:focus { border-color: var(--gold); }
+.fx__select option { font-weight: 500; letter-spacing: 0; }
+@media (max-width: 900px) { .fx { margin-left: auto; margin-right: 8px; } }
+
+/* Indicative-price note */
+.fx-note { max-width: 68ch; margin: 18px auto 0; text-align: center; font-size: .8rem; line-height: 1.55; color: var(--muted); }
+.fx-note--left { margin: -6px 0 16px; text-align: left; }
+.fx-note a { color: inherit; text-decoration: underline; text-decoration-color: var(--gold-soft); text-underline-offset: 3px; }
+.money-code { font-size: .7em; letter-spacing: .04em; }
+.web-grid > .fx-note { grid-column: 1 / -1; order: 3; }
+.pkg__amt .money { white-space: nowrap; }
+@media (max-width: 480px) { .logo__word small { white-space: nowrap; } .fx { margin-right: 6px; } .fx__select { padding: 7px 26px 7px 11px; min-height: 36px; font-size: .76rem; } .fx::after { right: 10px; } }
