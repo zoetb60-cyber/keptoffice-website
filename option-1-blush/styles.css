@@ -559,3 +559,13 @@ input:focus, select:focus, textarea:focus { border-color: var(--gold); box-shado
 .web-grid > .fx-note { grid-column: 1 / -1; order: 3; }
 .pkg__amt .money { white-space: nowrap; }
 @media (max-width: 480px) { .logo__word small { white-space: nowrap; } .fx { margin-right: 6px; } .fx__select { padding: 7px 26px 7px 11px; min-height: 36px; font-size: .76rem; } .fx::after { right: 10px; } }
+
+/* Main photo: keep the curved shape while it zooms/moves on hover (some browsers drop rounded clipping during animation) */
+.hero__art--wide[data-shape="bleed"] .hero__stage {
+  clip-path: inset(0 round 30% 0 0 30% / 50% 0 0 50%);
+  -webkit-mask-image: -webkit-radial-gradient(white, black);
+  transform: translateZ(0);
+}
+@media (max-width: 900px) {
+  .hero__art--wide[data-place="top"] .hero__stage { clip-path: inset(0 round 22% 0 0 22% / 40% 0 0 40%); }
+}
