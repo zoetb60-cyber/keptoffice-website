@@ -332,6 +332,49 @@
           </div>
         </div>
         <p class="sitepv__note">Preview of a sample website for a fictional business. Scroll inside the frame to see more.</p>
+      </div>`,
+
+    atlantic: () => `
+      <div class="sitepv sitepv--ak" aria-label="Preview of the Atlantic Keys sample website">
+        <div class="browser sitepv__frame">
+          <div class="browser__bar"><i></i><i></i><i></i><span class="browser__url">atlantickeys.co.za</span></div>
+          <div class="sitepv__scroll" tabindex="0">
+            <nav class="ak-nav"><b>Atlantic Keys</b><span>Homes · Selling · About · Contact</span></nav>
+            <header class="ak-hero">
+              <div class="ak-hero__copy">
+                <p class="ak-eyebrow">Atlantic seaboard property</p>
+                <h2>Homes shaped by light, stone and sea.</h2>
+                <p>A boutique agency for buying and selling coastal homes, with calm, considered advice from the first viewing to the final key.</p>
+                <span class="ak-btn">Book a private consultation</span>
+              </div>
+              <img class="ak-hero__img" src="${K.img.estate}" alt="A modern glass villa at sunset, with a stone terrace, fire pit and infinity pool looking out over the ocean and mountains">
+            </header>
+            <section class="ak-row">
+              <img src="${K.img.estateLiving}" alt="An open-plan living room with a cream sofa, marble coffee table and fireplace, opening onto an ocean view at dusk" loading="lazy">
+              <div class="ak-copy">
+                <p class="ak-eyebrow">Interiors</p>
+                <h3>Considered living, inside and out</h3>
+                <p>We present every home the way it is meant to be lived in: honest photography, clear details and room to imagine yourself there.</p>
+                <ul><li>Private viewings</li><li>Property valuations</li><li>Professional photography</li><li>Guidance for buyers and sellers</li></ul>
+              </div>
+            </section>
+            <section class="ak-row ak-row--flip">
+              <img src="${K.img.estateTerrace}" alt="A covered dining terrace with woven lanterns and a long wooden table beside a pool, with Table Mountain behind" loading="lazy">
+              <div class="ak-copy">
+                <p class="ak-eyebrow">Outdoor living</p>
+                <h3>Made for long summer evenings</h3>
+                <p>From pool terraces to garden dining, we show the outdoor spaces that make coastal life feel like a holiday at home.</p>
+                <ul><li>Pools and terraces</li><li>Mountain and sea views</li><li>Gardens and outdoor dining</li><li>Space for entertaining</li></ul>
+              </div>
+            </section>
+            <section class="ak-cta">
+              <p class="ak-eyebrow">Let's talk</p>
+              <h3>Find your place by the sea</h3>
+              <span class="ak-btn">Arrange a consultation</span>
+            </section>
+          </div>
+        </div>
+        <p class="sitepv__note">Preview of a sample website for a fictional business. The homes shown are illustrations, not real listings. Scroll inside the frame to see more.</p>
       </div>`
   };
 
