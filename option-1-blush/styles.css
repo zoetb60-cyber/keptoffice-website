@@ -345,3 +345,13 @@ input:focus, select:focus, textarea:focus { border-color: var(--gold); box-shado
   0%, 100% { background-color: transparent; box-shadow: 0 0 0 0 rgba(200, 169, 106, 0); }
   40% { background-color: rgba(255, 244, 222, .16); box-shadow: 0 0 0 1px rgba(200, 169, 106, .8), 0 0 26px 3px rgba(222, 194, 136, .55); }
 }
+
+/* ---------- Website add-ons: the same soft champagne glow ---------- */
+.addon { position: relative; isolation: isolate; transition: transform .45s var(--ease-soft), border-color .4s ease, box-shadow .45s ease, background .45s ease; }
+.addon:hover {
+  transform: translateY(-2px);
+  border-color: rgba(200, 169, 106, .55);
+  background: radial-gradient(120% 160% at 0% 50%, rgba(240, 222, 186, .38), #fff 65%);
+  box-shadow: 0 0 0 1px rgba(200, 169, 106, .25), 0 18px 34px -24px rgba(122, 63, 74, .45), 0 10px 26px -16px var(--gold-glow);
+}
+.addon:hover .addon__price { color: var(--accent); text-shadow: 0 0 14px rgba(214, 186, 128, .6); }
