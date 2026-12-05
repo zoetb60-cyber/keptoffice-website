@@ -3,7 +3,7 @@
   "use strict";
   const art = document.querySelector(".hero__art--wide");
   if (!art) return;
-  const opts = [["low", "Cinematic · lower"], ["top", "Cinematic · beside the headline"]];
+  const opts = [["low", "Option A · Lower"], ["top", "Option B · Beside headline"]];
   const bar = document.createElement("div");
   bar.className = "shape-picker";
   bar.innerHTML = '<span class="shape-picker__label">Hero placement</span>' +
