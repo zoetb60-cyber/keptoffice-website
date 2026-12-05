@@ -60,6 +60,42 @@
     }, { passive: true });
   }
 
+  /* ---------- 2b. Touch screens: the same glow, from a tap or from scrolling ---------- */
+  if (!finePointer) {
+    const CARDS = ".svc, .prod, .pkg, .addon, .sample, .page-hero__img, .step, .cta-band, .lead, .faq__item";
+    const TAPS = CARDS + ", .hero__art--wide, .btn, .nav a, .spot, .lb-hero, .lb-row img, .modal img";
+    const inView = new WeakSet();
+    const on = (el) => el.classList.add("is-glow");
+    const off = (el) => { if (!inView.has(el) && !el._tap) el.classList.remove("is-glow"); };
+
+    // A tap lights up what was touched, and the light sits where the finger is
+    document.addEventListener("pointerdown", (e) => {
+      const el = e.target.closest && e.target.closest(TAPS);
+      if (!el) return;
+      const r = el.getBoundingClientRect();
+      el.style.setProperty("--px", ((e.clientX - r.left) / r.width * 100).toFixed(1) + "%");
+      el.style.setProperty("--py", ((e.clientY - r.top) / r.height * 100).toFixed(1) + "%");
+      on(el);
+      clearTimeout(el._tap);
+      el._tap = setTimeout(() => { el._tap = 0; off(el); }, 1400);
+    }, { passive: true });
+
+    // Cards, images and banners glow while they pass through the middle of the screen
+    if ("IntersectionObserver" in window) {
+      const band = new IntersectionObserver((entries) => entries.forEach((en) => {
+        if (en.isIntersecting) { inView.add(en.target); on(en.target); }
+        else { inView.delete(en.target); off(en.target); }
+      }), { rootMargin: "-38% 0px -38% 0px", threshold: 0 });
+      document.querySelectorAll(CARDS).forEach((el) => band.observe(el));
+    }
+
+    // The main photo lights up once when the page opens
+    const hero = document.querySelector(".hero__art--wide");
+    if (hero && !reduce) {
+      setTimeout(() => { hero._tap = 1; on(hero); setTimeout(() => { hero._tap = 0; off(hero); }, 2200); }, 900);
+    }
+  }
+
   /* ---------- 3. Section headings: gentle reveal as they come into view ---------- */
   const heads = document.querySelectorAll(".section-head, .page-hero__grid > div:first-child, .cta-band");
   if (reduce || !("IntersectionObserver" in window)) {

@@ -569,3 +569,56 @@ input:focus, select:focus, textarea:focus { border-color: var(--gold); box-shado
 @media (max-width: 900px) {
   .hero__art--wide[data-place="top"] .hero__stage { clip-path: inset(0 round 22% 0 0 22% / 40% 0 0 40%); }
 }
+
+/* =========================================================
+   Phones and tablets: the same glow, lift and light sweep,
+   started by a tap or by scrolling a card into the middle of the screen
+   (".is-glow" is added by interactions.js on touch screens only)
+   ========================================================= */
+.svc.is-glow, .prod.is-glow, .pkg.is-glow, .addon.is-glow, .sample.is-glow .browser,
+.page-hero__img.is-glow, .step.is-glow, .cta-band.is-glow, .lead.is-glow,
+.lb-hero.is-glow, .lb-row img.is-glow, .modal img.is-glow {
+  border-color: var(--glow-edge); box-shadow: var(--glow-hover);
+}
+.svc.is-glow { transform: translateY(-6px); }
+.pkg.is-glow { transform: translateY(-4px); }
+.prod.is-glow { transform: translateY(-5px); }
+.step.is-glow { transform: translateY(-6px); }
+.cta-band.is-glow, .lead.is-glow, .page-hero__img.is-glow { transform: translateY(-4px); }
+.addon.is-glow { transform: translateY(-2px); background: radial-gradient(120% 160% at 0% 50%, rgba(240, 222, 186, .38), #fff 65%); }
+.addon.is-glow .addon__price { color: var(--accent); text-shadow: 0 0 14px rgba(214, 186, 128, .6); }
+.sample.is-glow .browser { transform: translateY(-6px) rotate(-.4deg); }
+/* soft light + one light sweep */
+.svc.is-glow::before, .prod.is-glow::before, .step.is-glow::before, .cta-band.is-glow::before, .lead.is-glow::before,
+.addon.is-glow::before, .page-hero__img.is-glow::before { opacity: 1; }
+.svc.is-glow::after, .step.is-glow::after, .cta-band.is-glow::after, .lead.is-glow::after, .page-hero__img.is-glow::after { translate: 120% 0; }
+/* images inside cards brighten and zoom gently */
+.svc.is-glow .svc__img img, .sample.is-glow .browser img { transform: scale(1.035); filter: brightness(1.04); }
+.prod.is-glow .prod__thumb img { transform: scale(1.035); filter: brightness(1.04); }
+.page-hero__img.is-glow img { transform: scale(1.03); }
+.lb-row img.is-glow, .modal img.is-glow { filter: brightness(1.04); }
+.svc.is-glow .svc__arrow { transform: translateX(4px); background: var(--accent); color: var(--accent-ink); box-shadow: 0 0 0 4px rgba(200, 169, 106, .18), 0 0 18px rgba(200, 169, 106, .55); }
+.svc.is-glow .svc__from { color: var(--accent-hover); }
+.step.is-glow .step__n { box-shadow: 0 0 0 4px rgba(200, 169, 106, .18), 0 0 18px rgba(200, 169, 106, .55); }
+.prod.is-glow .prod__buy { box-shadow: 0 12px 26px -12px rgba(163, 93, 105, .75), 0 0 0 1px rgba(200, 169, 106, .5); }
+.faq__item.is-glow { border-color: rgba(200, 169, 106, .55); box-shadow: 0 0 0 1px rgba(200, 169, 106, .22), 0 12px 28px -20px rgba(200, 169, 106, .7); }
+/* main photo */
+.hero__art--wide.is-glow .hero__arch {
+  translate: 0 -6px; box-shadow: var(--glow-hover);
+  background: linear-gradient(90deg, rgba(200, 169, 106, 1), rgba(200, 169, 106, .55) 40%, rgba(200, 169, 106, .55));
+}
+.hero__art--wide.is-glow .hero__stage::after { translate: 120% 0; }
+.hero__art--wide.is-glow .hero__light { opacity: 1; }
+/* buttons and menu links on tap */
+.btn--primary.is-glow { box-shadow: 0 16px 32px -14px rgba(163, 93, 105, .8), 0 0 0 1px rgba(200, 169, 106, .55), 0 0 24px -4px var(--gold-glow); }
+.btn--primary.is-glow::after { translate: 130% 0; }
+.btn--ghost.is-glow { border-color: var(--gold); box-shadow: 0 0 0 1px rgba(200, 169, 106, .45), 0 0 24px -4px var(--gold-glow); }
+.nav a.is-glow {
+  background: radial-gradient(120% 140% at 50% 100%, rgba(240, 222, 186, .55), var(--blush) 70%);
+  box-shadow: 0 0 0 1px rgba(200, 169, 106, .35), 0 6px 18px -8px rgba(200, 169, 106, .6);
+}
+.spot.is-glow { background-color: rgba(255, 244, 222, .14); box-shadow: 0 0 0 1px var(--gold-line), 0 0 24px 2px rgba(222, 194, 136, .5), inset 0 0 20px rgba(255, 238, 205, .35); }
+@media (prefers-reduced-motion: reduce) {
+  .is-glow, .sample.is-glow .browser, .hero__art--wide.is-glow .hero__arch { transform: none !important; translate: none !important; }
+  .is-glow::after { display: none; }
+}
