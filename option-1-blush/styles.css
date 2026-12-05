@@ -428,3 +428,49 @@ input:focus, select:focus, textarea:focus { border-color: var(--gold); box-shado
   [data-place="top"] .hero__blob { inset: 10% 20% 10% -20%; width: auto; }
   .hero__grid:has([data-place="top"]) .lede { margin-top: 22px; }
 }
+
+/* =========================================================
+   Every image: the same champagne glow as the service cards on hover
+   ========================================================= */
+/* Home hero photo */
+.hero__art--wide .hero__arch { transition: box-shadow .5s ease, background .5s ease; }
+.hero__art--wide:hover .hero__arch {
+  background: linear-gradient(90deg, #e6c886, rgba(200, 169, 106, .6) 40%, rgba(200, 169, 106, .25) 80%);
+  box-shadow: -30px 40px 80px -50px rgba(122, 63, 74, .6), 0 0 0 1px rgba(200, 169, 106, .5), 0 0 52px -2px rgba(214, 186, 128, .6), -18px 0 60px -14px rgba(222, 194, 136, .75);
+}
+@media (max-width: 900px) {
+  .hero__art--wide:active .hero__arch { box-shadow: 0 0 0 1px rgba(200, 169, 106, .35), 0 0 40px -6px var(--gold-glow); }
+}
+
+/* Large page images (Executive Support, Social Media, Websites) and images in the website previews */
+.page-hero__img, .lb-hero, .lb-row img, .modal img {
+  position: relative; isolation: isolate;
+  transition: transform .45s var(--ease-soft), box-shadow .45s ease, filter .45s ease;
+}
+.page-hero__img::after {
+  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; border-radius: inherit;
+  background: linear-gradient(105deg, transparent 38%, rgba(255, 242, 214, .38) 50%, transparent 62%);
+  translate: -120% 0; transition: translate 1.1s var(--ease-soft);
+}
+.page-hero__img img { transition: transform .8s var(--ease-soft); }
+.page-hero__img:hover { transform: translateY(-4px); }
+.page-hero__img:hover, .lb-hero:hover, .lb-row img:hover, .modal img:hover {
+  box-shadow: 0 0 0 1px rgba(200, 169, 106, .6), 0 30px 54px -32px rgba(122, 63, 74, .5), 0 0 48px -2px rgba(214, 186, 128, .6);
+}
+.page-hero__img:hover::after { translate: 120% 0; }
+.page-hero__img:hover img { transform: scale(1.03); }
+.lb-row img:hover, .modal img:hover { filter: brightness(1.04); }
+
+/* Images inside cards also brighten softly when their card glows */
+.svc__img img, .browser img { transition: transform .8s var(--ease-soft), filter .45s ease; }
+.svc:hover .svc__img img, .sample:hover .browser img { transform: scale(1.035); filter: brightness(1.04); }
+.prod:hover .prod__thumb img { filter: brightness(1.04); }
+
+@media (prefers-reduced-motion: reduce) { .page-hero__img::after { display: none; } .page-hero__img:hover, .page-hero__img:hover img { transform: none; } }
+
+/* ---------- Footer: tighter spacing ---------- */
+.footer__tag { margin-bottom: 0; }
+.footer__row { row-gap: 18px; }
+.footer__row > div:last-child { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
+.footer__row > div:last-child br { display: none; }
+.footer__row > div:last-child .contact__email, .footer__row > div:last-child .footer__ig { margin-top: 0; }
