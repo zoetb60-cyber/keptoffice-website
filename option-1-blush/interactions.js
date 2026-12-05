@@ -52,7 +52,7 @@
   /* ---------- 2. Cards: a soft light that sits under the pointer ---------- */
   if (finePointer && !reduce) {
     document.addEventListener("pointermove", (e) => {
-      const card = e.target.closest && e.target.closest(".svc, .prod, .pkg");
+      const card = e.target.closest && e.target.closest(".svc, .prod, .pkg, .step, .cta-band, .lead, .addon, .page-hero__img");
       if (!card) return;
       const r = card.getBoundingClientRect();
       card.style.setProperty("--px", ((e.clientX - r.left) / r.width * 100).toFixed(1) + "%");
